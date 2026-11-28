@@ -1,0 +1,4 @@
+# Only needed for --fetcher browser, i.e. pages that really do render
+# client-side. Adds ~400 MB once "playwright install chromium" has run.
+-r requirements.txt
+playwright>=1.44
