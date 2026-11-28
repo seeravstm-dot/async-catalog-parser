@@ -12,7 +12,6 @@ from parser.browser import (
     embedded_json_blocks,
 )
 
-
 # ----------------------------------------------------------- challenge detect
 
 
@@ -74,7 +73,9 @@ def test_marker_deep_in_the_page_is_ignored() -> None:
 def test_missing_expected_content_is_treated_as_a_challenge() -> None:
     # HTTP 200, plausible page, but the data container is gone. Writing this
     # row as an empty product is how a dataset gets silently corrupted.
-    challenge = detect_challenge(200, "<html><body>ok</body></html>", expected_marker="ld+json")
+    challenge = detect_challenge(
+        200, "<html><body>ok</body></html>", expected_marker="ld+json"
+    )
     assert challenge is not None
     assert challenge.reason == "expected-content-missing"
 

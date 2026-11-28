@@ -185,11 +185,11 @@ async def test_navigation_cycles_do_not_loop_forever() -> None:
     pages = {
         f"{BASE}/catalog/1": (
             '<html><body><a class="product-link" href="/product/A-1">p</a>'
-            f'<a class="category-link" href="/catalog/2">two</a></body></html>'
+            '<a class="category-link" href="/catalog/2">two</a></body></html>'
         ),
         f"{BASE}/catalog/2": (
             '<html><body><a class="product-link" href="/product/A-2">p</a>'
-            f'<a class="category-link" href="/catalog/1">one</a></body></html>'
+            '<a class="category-link" href="/catalog/1">one</a></body></html>'
         ),
         f"{BASE}/product/A-1": product_html("A-1"),
         f"{BASE}/product/A-2": product_html("A-2"),

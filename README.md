@@ -1,5 +1,9 @@
 # async-catalog-parser
 
+[![tests](https://github.com/seeravstm-dot/async-catalog-parser/actions/workflows/ci.yml/badge.svg)](https://github.com/seeravstm-dot/async-catalog-parser/actions/workflows/ci.yml)
+![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
+![tests count](https://img.shields.io/badge/tests-110-brightgreen)
+
 A resumable async catalog crawler. Kill it at hour 40 of a crawl, start it
 again, and it continues from where it stopped instead of starting over.
 
