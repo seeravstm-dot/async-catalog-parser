@@ -1,0 +1,4 @@
+# Normalise to LF in the repository. The Makefile and the shell commands in
+# docker-compose.yml break if they reach a Linux container with CRLF endings.
+* text=auto eol=lf
+*.png binary
