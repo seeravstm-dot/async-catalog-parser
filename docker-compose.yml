@@ -1,0 +1,45 @@
+# docker compose up
+#
+# Starts a local catalog that fights back (cookie gate + HTTP 429), crawls it,
+# and prints the report. No external site is touched.
+#
+# Run it twice: the second run finds the queue already drained and exits
+# immediately, which is the resume path working.
+
+services:
+  site:
+    build: .
+    entrypoint: ["python", "-m", "demo.site"]
+    command:
+      - --host=0.0.0.0
+      - --port=8099
+      - --categories=5
+      - --per-category=20
+      - --every=11  # HTTP 429 on every 11th request
+    ports:
+      - "8099:8099"
+    healthcheck:
+      # The gate answers 403 until a cookie is presented, so "the port
+      # answers at all" is the right readiness check here.
+      test: ["CMD", "python", "-c", "import socket,sys; s=socket.create_connection(('127.0.0.1',8099),2); s.close()"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+
+  crawler:
+    build: .
+    depends_on:
+      site:
+        condition: service_healthy
+    command:
+      - crawl
+      - --seed=http://site:8099/
+      - --db=/app/data/demo.db
+      - --out=/app/data/products.jsonl
+      - --workers=4
+      - --rps=20
+    volumes:
+      - crawl-data:/app/data
+
+volumes:
+  crawl-data:
